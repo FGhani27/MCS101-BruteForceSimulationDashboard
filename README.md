@@ -1,9 +1,12 @@
 # Brute-Force Password Dashboard
 
-**Versi:** `1.0.0` (lihat [Versioning](#versioning))  
+**Versi:** `2.0.0` (lihat [Versioning](#versioning))  
+**Repositori:** [FGhani27/MCS101-BruteForceSimulationDashboard](https://github.com/FGhani27/MCS101-BruteForceSimulationDashboard)  
 **Mata kuliah:** Topics in Programming — Pertemuan 11
 
-Dashboard edukatif berbasis **Vue 3 + TypeScript** untuk memvisualisasikan konsep brute-force password: penjelasan konsep, pro/kontra, simulasi iterasi, dan demo pencarian sandi. Antarmuka **dwibahasa** (Indonesia / English), tema **terang & gelap**, serta grafik yang **ramah buta warna**.
+Dashboard edukatif **HTML + JavaScript (ES modules)** untuk memvisualisasikan brute-force password: konsep, pro/kontra, simulasi iterasi, cek sandi demo, animasi, dan grafik garis. **Dwibahasa** (Indonesia / English), tema terang & gelap, palet ramah buta warna. Dihost di **GitHub Pages** tanpa proses build.
+
+**Live (setelah Pages aktif):** `https://fghani27.github.io/MCS101-BruteForceSimulationDashboard/`
 
 ---
 
@@ -16,10 +19,9 @@ Dashboard edukatif berbasis **Vue 3 + TypeScript** untuk memvisualisasikan konse
 - [Struktur proyek](#struktur-proyek)
 - [Cara kerja simulasi](#cara-kerja-simulasi)
 - [Internasionalisasi & tema](#internasionalisasi--tema)
-- [Pengembangan lokal](#pengembangan-lokal)
-- [Build & preview produksi](#build--preview-produksi)
-- [GitHub Pages](#github-pages)
-- [Skrip npm](#skrip-npm)
+- [Menjalankan lokal](#menjalankan-lokal)
+- [GitHub Pages & CI](#github-pages--ci)
+- [Push ke GitHub](#push-ke-github)
 - [Etika & batasan](#etika--batasan)
 - [English summary](#english-summary)
 
@@ -27,87 +29,80 @@ Dashboard edukatif berbasis **Vue 3 + TypeScript** untuk memvisualisasikan konse
 
 ## Tujuan proyek
 
-Proyek ini **bukan** alat penyerangan. Tujuannya:
-
-1. Menjelaskan apa itu brute-force dan **mengapa** metode ini dipakai dalam konteks audit, edukasi, dan pemulihan yang sah.
-2. Menunjukkan bagaimana **ruang pencarian** (panjang sandi × charset) memengaruhi waktu dan biaya.
-3. Memberi **animasi dan grafik** agar throughput dan jumlah iterasi mudah dipahami saat presentasi atau tugas kuliah.
-4. Menyediakan static site yang dapat di-host di **GitHub Pages** tanpa backend.
+1. Menjelaskan **apa itu brute-force** dan **mengapa** dipakai (audit, edukasi, pemulihan berizin).
+2. Menunjukkan dampak **ruang pencarian** terhadap waktu dan throughput.
+3. Menyediakan **animasi** dan **grafik garis** untuk presentasi/tugas.
+4. Static site murni — cocok untuk GitHub Pages (kriteria HTML/JavaScript).
 
 ---
 
 ## Fitur
 
-| Area | Keterangan |
-|------|------------|
-| **Gambaran** | Definisi brute-force, alasan penggunaan, animasi karakter |
-| **Pro & kontra** | Keuntungan dan kerugian dalam kartu terpisah |
-| **Simulasi iterasi** | Target iterasi dapat diatur (mis. 2.000.000), charset, pause/resume, throughput, grafik garis |
-| **Kapan cocok** | Use case etis (pentest berizin, edukasi, benchmark) |
-| **Cek password** | Demo sandi `a–z` (maks. 8 karakter): hitung iterasi hingga cocok + grafik akumulasi |
-| **Bahasa** | Indonesia & English |
-| **Tema** | Light (aksen `#61E1FF`), dark, mode grafik color-blind friendly |
+| Kriteria | Implementasi |
+|----------|----------------|
+| Penjelasan & why brute-force | `#intro` + daftar alasan + animasi karakter |
+| Pro & cons | `#proscons` — kartu terpisah (+ / −) |
+| Simulasi generate (mis. 2 juta iterasi) | `#simulate` — pause/resume, throughput, strip animasi, Chart.js |
+| Kapan cocok dipakai | `#usecases` + peringatan etis |
+| EN / ID | `js/messages.js`, toggle di header |
+| HTML + JS untuk Pages | `index.html`, `css/`, `js/` — tanpa Vue/Vite |
+| Light / dark, CB-friendly, `#61E1FF` | `css/styles.css`, `js/theme.js` |
+| Cek password + grafik | `#crack` — iterasi hingga cocok |
+| README & versioning | Bagian ini + `js/version.js` |
 
 ---
 
 ## Versioning
 
-Proyek mengikuti **[Semantic Versioning 2.0.0](https://semver.org/)** (`MAJOR.MINOR.PATCH`), tercermin di field `version` pada `package.json`.
+Mengikuti **[Semantic Versioning 2.0.0](https://semver.org/)**.
 
-| Komponen | Kapan naik | Contoh |
-|----------|------------|--------|
-| **MAJOR** | Perubahan besar yang tidak kompatibel (alur UI baru, penghapusan fitur demo penting) | `1.0.0` → `2.0.0` |
-| **MINOR** | Fitur baru yang tetap kompatibel (section baru, opsi charset, chart tambahan) | `1.0.0` → `1.1.0` |
-| **PATCH** | Perbaikan bug, teks i18n, styling, performa batch tanpa mengubah kontrak fitur | `1.0.0` → `1.0.1` |
+| Versi | Ringkasan perubahan |
+|-------|---------------------|
+| **2.0.0** | Refactor penuh ke **HTML + JavaScript**; deploy static `_site` di GitHub Actions; menghapus ketergantungan build Vue/Vite. |
+| **1.0.0** | Rilis awal berbasis Vue 3 + TypeScript + Vite (digantikan oleh 2.0.0). |
 
-**Versi saat ini: `1.0.0`**
+**Sumber versi runtime:** `js/version.js` → `APP_VERSION` (tampil di footer).  
+**Aturan bump:**
 
-- Rilis awal: seluruh kriteria dashboard Pertemuan 11 (konten, simulasi, grafik, i18n, tema, GitHub Actions Pages).
-- Tag Git (opsional): `v1.0.0` pada commit rilis stabil.
-- Pra-rilis dapat memakai sufiks seperti `1.1.0-beta.1` jika diperlukan sebelum demo kuliah.
+| Komponen | Kapan |
+|----------|--------|
+| MAJOR | Perubahan besar tidak kompatibel |
+| MINOR | Fitur baru kompatibel |
+| PATCH | Perbaikan bug / teks / styling |
 
-**Dependency versioning**
-
-- Dependensi npm memakai rentang semver di `package.json` (mis. `^3.5.13` pada Vue): npm mengizinkan update **minor/patch** yang kompatibel saat `npm install`.
-- `package-lock.json` (setelah install) mengunci versi pasti agar build di mesin lain dan di CI **reproducible**.
-- Untuk presentasi stabil, commit `package-lock.json` dan hindari `npm update` besar menjelang deadline tanpa mengetes ulang `npm run build`.
-
-**Versi runtime vs. dokumentasi**
-
-- Versi aplikasi = `package.json` → `version`.
-- Versi deploy GitHub Pages = artefak hasil workflow terakhir yang sukses; tidak memerlukan server-side version API.
+**Chart.js (CDN):** pin major di `index.html` (`chart.js@4.4.7`). Update minor CDN hanya setelah uji manual di browser.
 
 ---
 
 ## Stack teknologi
 
-| Lapisan | Pilihan | Peran |
-|---------|---------|--------|
-| UI | Vue 3 | Komponen reaktif, SFC (`.vue`) |
-| Bahasa | TypeScript | Tipe aman untuk logika brute-force & composables |
-| Bundler | Vite 6 | Dev server cepat, build statis untuk Pages |
-| Grafik | Chart.js + vue-chartjs | Grafik garis throughput & iterasi |
-| Hosting | GitHub Pages + Actions | Deploy otomatis dari branch `main` / `master` |
+| Lapisan | Teknologi |
+|---------|-----------|
+| Markup | HTML5 |
+| Gaya | CSS3 (custom properties) |
+| Logika | JavaScript ES modules (`js/*.js`) |
+| Grafik | [Chart.js](https://www.chartjs.org/) via jsDelivr CDN |
+| Hosting | GitHub Pages + Actions |
 
-Tidak ada database atau API: semua simulasi berjalan **di browser** (main thread dengan batch + `requestAnimationFrame` agar UI tetap responsif).
+Tidak ada `npm install` wajib untuk menjalankan atau deploy.
 
 ---
 
 ## Struktur proyek
 
 ```text
-├── public/                 # Aset statis (favicon)
-├── src/
-│   ├── components/         # UI: header, konten, simulasi, chart
-│   ├── composables/        # useI18n, useTheme (state global)
-│   ├── i18n/messages.ts    # Teks EN & ID
-│   ├── lib/bruteForce.ts   # indexToCandidate, batch, searchPasswordBatch
-│   ├── styles/global.css   # CSS variables tema light/dark & color-blind
-│   ├── App.vue
-│   └── main.ts
-├── .github/workflows/      # deploy-pages.yml
-├── vite.config.ts          # base path GitHub Pages, alias @ → src
-├── package.json            # versi proyek & dependensi
+├── index.html           # Halaman tunggal
+├── favicon.svg
+├── .nojekyll            # Izinkan path/folder _ di GitHub Pages
+├── css/styles.css       # Tema light/dark, layout, animasi
+├── js/
+│   ├── app.js           # UI, simulasi, i18n
+│   ├── bruteForce.js    # Enumerasi & batch
+│   ├── messages.js      # EN / ID
+│   ├── charts.js        # Wrapper Chart.js
+│   ├── theme.js         # Tema & localStorage
+│   └── version.js       # APP_VERSION
+├── .github/workflows/deploy-pages.yml
 └── README.md
 ```
 
@@ -115,102 +110,85 @@ Tidak ada database atau API: semua simulasi berjalan **di browser** (main thread
 
 ## Cara kerja simulasi
 
-### 1. Simulasi iterasi (throughput)
+### Iterasi (throughput)
 
-- Setiap **indeks** `i` dipetakan ke string kandidat dengan skema odometer / gaya kolom Excel: `a`, `b`, …, `z`, `aa`, `ab`, …
-- Simulasi **tidak** menghitung hash (MD5, bcrypt, dll.). Ini mengukur seberapa cepat browser dapat **menghasilkan dan menghitung** kandidat — proxy edukatif untuk “kecepatan tebakan”.
-- Pekerjaan dipecah per **batch** (puluhan ribu iterasi per frame) lalu dijadwalkan ulang dengan `requestAnimationFrame`.
-- Grafik garis memplot **percobaan per detik** pada sampel waktu berkala.
+- Indeks `i` → kandidat string (odometer: `a` … `z`, `aa`, …) via `indexToCandidate`.
+- **Bukan** cracking hash — hanya mengukur kecepatan generate di browser.
+- Batch + `requestAnimationFrame` agar UI responsif.
+- Grafik: percobaan/detik dari waktu ke waktu.
 
-### 2. Cek password (berapa iterasi?)
+### Cek password
 
-- Hanya sandi demo: huruf kecil `a–z`, panjang 1–8.
-- Pencarian berurutan lexicographic hingga kandidat sama dengan input atau ruang untuk panjang tersebut habis.
-- **Iterasi diperlukan** (saat ketemu) = jumlah percobaan 1-based.
-- **Indeks teoritis** = `passwordToIndex(sandi) + 1`, harus selaras dengan urutan enumerasi di atas (validasi internal untuk demo `ace`, dll.).
+- Sandi demo: `a–z` kecil, panjang 1–8.
+- Pencarian lexicographic hingga cocok; tampilkan **iterasi** dan **indeks teoritis** (`passwordToIndex + 1`).
 
 ---
 
 ## Internasionalisasi & tema
 
-- **Bahasa:** disimpan di memori aplikasi (`useI18n`); semua string ada di `src/i18n/messages.ts`.
-- **Tema terang:** latar terang, aksen utama `#61E1FF`.
-- **Tema gelap:** kontras tinggi, aksen tetap cyan untuk konsistensi merek edukatif.
-- **Color-blind friendly:** palet grafik mengikuti prinsip kontras biru/oranye (Okabe–Ito) saat opsi diaktifkan; pro/kontra memakai ikon `+` / `−`, bukan hanya warna.
-
-Preferensi tema dan color-blind disimpan di `localStorage` browser.
+- Bahasa: `localStorage` key `bf-dashboard-locale`.
+- Tema: `bf-dashboard-theme` (`light` | `dark`); aksen light **`#61E1FF`**.
+- Color-blind: atribut `data-cb="1"` — palet grafik Okabe–Ito.
 
 ---
 
-## Pengembangan lokal
+## Menjalankan lokal
 
-**Persyaratan:** Node.js 18+ (disarankan 20 atau 22, sama dengan CI).
+ES modules membutuhkan **HTTP server** (bukan `file://`).
+
+**Python:**
 
 ```bash
-npm install
-npm run dev
+python -m http.server 8080
 ```
 
-Buka URL yang ditampilkan Vite (biasanya `http://localhost:5173`). Path `base` default development adalah `/` sehingga tidak perlu subpath repo saat dev.
+Buka `http://localhost:8080`
+
+**VS Code / Cursor:** ekstensi *Live Server* → buka `index.html`.
 
 ---
 
-## Build & preview produksi
+## GitHub Pages & CI
 
-```bash
-npm run build
-```
+Workflow: `.github/workflows/deploy-pages.yml`
 
-Output ada di folder `dist/`. Preview lokal dengan base path seperti GitHub Pages:
+1. Trigger: push ke `main` atau `master`, atau *workflow_dispatch*.
+2. Membuat folder `_site` berisi hanya: `index.html`, `favicon.svg`, `.nojekyll`, `css/`, `js/`.
+3. Deploy ke GitHub Pages.
+
+**Setup sekali di GitHub:**
+
+1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
+2. Pastikan workflow *Deploy to GitHub Pages* sukses (hijau).
+
+Nama repo: `MCS101-BruteForceSimulationDashboard` → URL proyek:  
+`https://<username>.github.io/MCS101-BruteForceSimulationDashboard/`
+
+---
+
+## Push ke GitHub
+
+Pastikan Git login sebagai pemilik repo (**FGhani27**). Error `403 denied to fajaraghani` berarti kredensial Windows masih akun lain — ganti di *Credential Manager* atau push ke **fork** lalu buka PR.
 
 ```powershell
-# Windows PowerShell
-$env:GITHUB_PAGES_BASE="/Brute-Force-Dashboard/"
-npm run build
-npm run preview
+git add .
+git commit -m "refactor: HTML/JS dashboard v2.0.0 for GitHub Pages"
+git pull origin main --rebase
+git push origin main
 ```
 
-Jika nama repository GitHub berbeda, ganti `Brute-Force-Dashboard` atau set variabel lingkungan `GITHUB_PAGES_BASE` (workflow CI sudah memakai `/${{ github.event.repository.name }}/`).
-
----
-
-## GitHub Pages
-
-1. Push repositori ke GitHub.
-2. **Settings → Pages → Build and deployment → Source:** pilih **GitHub Actions**.
-3. Push ke branch `main` atau `master`, atau jalankan workflow **Deploy to GitHub Pages** secara manual.
-4. Setelah sukses, situs tersedia di `https://<username>.github.io/<nama-repo>/`.
-
-Workflow: `.github/workflows/deploy-pages.yml` — build dengan `npm ci` dan `npm run build`, lalu upload artefak `dist`.
-
----
-
-## Skrip npm
-
-| Skrip | Fungsi |
-|-------|--------|
-| `npm run dev` | Server pengembangan Vite dengan HMR |
-| `npm run build` | Kompilasi TypeScript/Vue ke static assets di `dist/` |
-| `npm run preview` | Melayani `dist/` secara lokal untuk uji production build |
+Jika `main` di remote punya commit hanya CI tanpa kode lama, rebase/merge biasanya aman.
 
 ---
 
 ## Etika & batasan
 
-- Gunakan hanya untuk **pembelajaran**, demo kuliah, dan lingkungan yang **Anda miliki atau punya izin tertulis** untuk diuji.
-- Jangan memasukkan sandi produksi atau data rahasia; demo berjalan sepenuhnya di klien dan tidak aman untuk rahasia nyata.
-- Brute-force terhadap layanan pihak ketiga tanpa kontrak/izin dapat melanggar hukum dan kebijakan layanan.
+Hanya untuk pembelajaran dan sistem yang Anda miliki atau punya **izin tertulis** untuk diuji.
 
 ---
 
 ## English summary
 
-**Brute-Force Password Dashboard** (v**1.0.0**, [SemVer](https://semver.org/)) is a static Vue 3 + TypeScript educational site for Topics in Programming, Meeting 11. It explains brute-force concepts, pros/cons, ethical use cases, a configurable iteration throughput simulation with line charts, and a short lowercase password search demo. UI supports English/Indonesian, light/dark themes, and color-blind-friendly chart palettes. Deploy via GitHub Actions to GitHub Pages; simulations run client-side only and do not perform real hash cracking.
+**Brute-Force Password Dashboard v2.0.0** is a static HTML + JavaScript educational site (Meeting 11). It covers brute-force concepts, pros/cons, ethical use cases, a configurable iteration simulator with line charts, and a lowercase password search demo. Bilingual UI, light/dark themes, color-blind-friendly charts. Deployed via GitHub Actions to GitHub Pages with no build step.
 
-**Quick start:** `npm install` → `npm run dev` → `npm run build` for production.
-
----
-
-## Lisensi & kontak
-
-Proyek kuliah — sesuaikan lisensi dengan kebijakan institusi Anda jika akan dipublikasikan di GitHub publik.
+**Local:** serve the repo root over HTTP and open `index.html`.

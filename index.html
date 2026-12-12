@@ -1,17 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" data-theme="light" data-cb="1">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Educational brute-force password visualization — Vue.js dashboard"
+      content="Educational brute-force password visualization — HTML & JavaScript dashboard"
     />
     <title>Brute-Force Password Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <span class="ring"></span>
+            <span class="core"></span>
+          </div>
+          <div>
+            <h1 id="app-title"></h1>
+            <p class="subtitle" id="app-subtitle"></p>
+          </div>
+        </div>
+        <nav class="nav" id="main-nav" aria-label="Section navigation"></nav>
+        <div class="controls">
+          <label class="control">
+            <span class="label" data-i18n="lang"></span>
+            <select id="locale-select" aria-label="Language">
+              <option value="id">Bahasa Indonesia</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label class="control">
+            <span class="label" data-i18n="theme"></span>
+            <select id="theme-select" aria-label="Theme">
+              <option value="light" data-i18n="themeLight"></option>
+              <option value="dark" data-i18n="themeDark"></option>
+            </select>
+          </label>
+          <label class="control toggle">
+            <input type="checkbox" id="cb-toggle" checked />
+            <span data-i18n="colorBlind"></span>
+          </label>
+        </div>
+      </header>
+
+      <main>
+        <section id="intro" class="panel hero">
+          <h2 data-i18n="intro.title"></h2>
+          <p class="lead" data-i18n="intro.body"></p>
+          <h3 data-i18n="intro.whyTitle"></h3>
+          <ul class="list" id="intro-why-list"></ul>
+          <div class="brute-viz" id="brute-viz" aria-hidden="true"></div>
+        </section>
+
+        <section id="proscons" class="panel">
+          <h2 data-i18n="proscons.title"></h2>
+          <div class="columns">
+            <article class="card pro">
+              <h3><span class="icon" aria-hidden="true">+</span> <span data-i18n="proscons.pros"></span></h3>
+              <ul id="pro-list"></ul>
+            </article>
+            <article class="card con">
+              <h3><span class="icon" aria-hidden="true">−</span> <span data-i18n="proscons.cons"></span></h3>
+              <ul id="con-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="usecases" class="panel">
+          <h2 data-i18n="useCases.title"></h2>
+          <p class="lead" data-i18n="useCases.intro"></p>
+          <div class="flow" aria-hidden="true">
+            <span>keyspace</span><span class="arrow">→</span><span>guess</span><span class="arrow">→</span
+            ><span>verify</span>
+          </div>
+          <div class="cases" id="use-cases"></div>
+          <p class="warn" data-i18n="useCases.notFor"></p>
+        </section>
+
+        <section id="simulate" class="panel">
+          <h2 data-i18n="simulate.title"></h2>
+          <p class="lead" data-i18n="simulate.desc"></p>
+          <p class="note" data-i18n="simulate.runningNote"></p>
+          <div class="grid">
+            <label>
+              <span data-i18n="simulate.maxIterations"></span>
+              <input id="sim-max" type="number" min="1000" max="20000000" step="1000" value="2000000" />
+            </label>
+            <label>
+              <span data-i18n="simulate.charset"></span>
+              <select id="sim-charset">
+                <option value="lower" data-i18n="simulate.charsetLower"></option>
+                <option value="lowerNum" data-i18n="simulate.charsetLowerNum"></option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" class="primary" id="sim-start" data-i18n="simulate.start"></button>
+            <button type="button" id="sim-pause" data-i18n="simulate.pause" disabled></button>
+            <button type="button" id="sim-resume" data-i18n="simulate.resume" disabled></button>
+            <button type="button" id="sim-reset" data-i18n="simulate.reset"></button>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div class="stat wide">
+              <span class="k" data-i18n="simulate.progress"></span>
+              <div class="progress">
+                <div class="bar" id="sim-bar"></div>
+                <span class="pct" id="sim-pct">0%</span>
+              </div>
+            </div>
+            <div class="stat">
+              <span class="k" data-i18n="simulate.current"></span>
+              <strong class="mono" id="sim-index">0</strong>
+            </div>
+            <div class="stat">
+              <span class="k" data-i18n="simulate.candidate"></span>
+              <strong class="mono cand" id="sim-candidate">a</strong>
+            </div>
+            <div class="stat highlight">
+              <span class="k" data-i18n="simulate.speed"></span>
+              <strong><span id="sim-speed">0</span> <small data-i18n="simulate.perSec"></small></strong>
+            </div>
+            <div class="stat">
+              <span class="k" data-i18n="simulate.elapsed"></span>
+              <strong id="sim-elapsed">0.00s</strong>
+            </div>
+          </div>
+          <div class="strip" id="sim-strip" aria-hidden="true"></div>
+          <h3 data-i18n="simulate.chartTitle"></h3>
+          <div class="chart-wrap"><canvas id="sim-chart"></canvas></div>
+        </section>
+
+        <section id="crack" class="panel">
+          <h2 data-i18n="crack.title"></h2>
+          <p class="lead" data-i18n="crack.desc"></p>
+          <p class="hint" data-i18n="crack.maxLen"></p>
+          <label class="pw-label">
+            <span data-i18n="crack.password"></span>
+            <input id="crack-pw" type="text" autocomplete="off" spellcheck="false" value="ace" maxlength="8" />
+          </label>
+          <p class="err hidden" id="crack-err" role="alert" data-i18n="crack.invalid"></p>
+          <div class="actions">
+            <button type="button" class="primary" id="crack-start" data-i18n="crack.start"></button>
+            <button type="button" id="crack-stop" data-i18n="crack.stop" disabled></button>
+          </div>
+          <div class="banner ok hidden" id="crack-found" role="status"></div>
+          <div class="banner warn hidden" id="crack-stopped" role="status" data-i18n="crack.notFound"></div>
+          <div class="stats" aria-live="polite">
+            <div class="stat">
+              <span class="k" data-i18n="crack.iterations"></span>
+              <strong class="mono" id="crack-attempts">—</strong>
+            </div>
+            <div class="stat">
+              <span class="k" data-i18n="crack.theoretical"></span>
+              <strong class="mono" id="crack-theory">—</strong>
+            </div>
+            <div class="stat wide">
+              <span class="k" data-i18n="simulate.candidate"></span>
+              <strong class="mono" id="crack-candidate">—</strong>
+            </div>
+          </div>
+          <div class="wheel" id="crack-wheel" aria-hidden="true"></div>
+          <h3 data-i18n="crack.chartTitle"></h3>
+          <div class="chart-wrap"><canvas id="crack-chart"></canvas></div>
+          <p class="empty" id="crack-empty" data-i18n="crack.empty"></p>
+        </section>
+      </main>
+
+      <footer>
+        <span data-i18n="footer"></span>
+        <span class="ver" id="app-version"></span>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

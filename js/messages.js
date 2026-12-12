@@ -1,5 +1,3 @@
-export type Locale = 'en' | 'id'
-
 export const messages = {
   en: {
     appTitle: 'Brute-Force Password Dashboard',
@@ -63,7 +61,6 @@ export const messages = {
       progress: 'Progress',
       chartTitle: 'Throughput over time',
       chartY: 'Attempts per second',
-      chartX: 'Time (s)',
       runningNote: 'Large targets run in batches so the UI stays responsive.',
     },
     useCases: {
@@ -87,7 +84,8 @@ export const messages = {
           text: 'Measure hardware performance on controlled dictionaries — not production credentials.',
         },
       ],
-      notFor: 'Not appropriate: attacking third-party accounts, bypassing MFA, or any system you do not own or have written consent to test.',
+      notFor:
+        'Not appropriate: attacking third-party accounts, bypassing MFA, or any system you do not own or have written consent to test.',
     },
     crack: {
       title: 'How many iterations to find a password?',
@@ -103,7 +101,6 @@ export const messages = {
       theoretical: 'Index in search space (1-based)',
       chartTitle: 'Cumulative attempts while searching',
       chartY: 'Attempts',
-      chartX: 'Time (s)',
       empty: 'Submit a valid password and run the search to see results.',
       invalid: 'Use only a–z and length 1–8.',
     },
@@ -171,7 +168,6 @@ export const messages = {
       progress: 'Progres',
       chartTitle: 'Throughput dari waktu ke waktu',
       chartY: 'Percobaan per detik',
-      chartX: 'Waktu (dtk)',
       runningNote: 'Target besar dijalankan dalam batch agar antarmuka tetap responsif.',
     },
     useCases: {
@@ -195,7 +191,8 @@ export const messages = {
           text: 'Mengukur performa perangkat keras pada kamus terkontrol — bukan kredensial produksi.',
         },
       ],
-      notFor: 'Tidak pantas: menyerang akun pihak ketiga, membypass MFA, atau sistem yang Anda tidak miliki atau tidak punya izin tertulis untuk diuji.',
+      notFor:
+        'Tidak pantas: menyerang akun pihak ketiga, membypass MFA, atau sistem yang Anda tidak miliki atau tidak punya izin tertulis untuk diuji.',
     },
     crack: {
       title: 'Berapa iterasi untuk menemukan sandi?',
@@ -211,12 +208,9 @@ export const messages = {
       theoretical: 'Indeks dalam ruang pencarian (berbasis 1)',
       chartTitle: 'Akumulasi percobaan saat mencari',
       chartY: 'Percobaan',
-      chartX: 'Waktu (dtk)',
       empty: 'Kirim sandi yang valid dan jalankan pencarian untuk melihat hasil.',
       invalid: 'Hanya gunakan a–z dan panjang 1–8.',
     },
     footer: 'Untuk akademik. Jangan uji sistem tanpa izin.',
   },
-} as const
-
-export type MessageKey = typeof messages.en
+}
